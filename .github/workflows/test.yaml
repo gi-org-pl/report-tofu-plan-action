@@ -40,3 +40,5 @@ jobs:
         uses: ./
         with:
           working-directory: test/e2e
+          # A pull request from a fork gets a read-only token, which cannot comment.
+          comment: ${{ github.event.pull_request.head.repo.fork != true }}
